@@ -1,0 +1,70 @@
+Fitted on 108,931 frames with 105 parameters and 3,234 site-nights.
+C:\Users\colin\AppData\Local\Temp\ipykernel_1912\1206369466.py:17: UserWarning: 25 of 25 EMM rows are not estimable under the model's design (rank deficiency); marking them NaN.
+  emm = emmeans(model, "unit", type="response", weights="proportional")
+Columns from EMMeans: ['telescope', 'emmean', 'SE', 'df', 'lower_cl', 'upper_cl']
+C:\Users\colin\AppData\Local\Temp\ipykernel_1912\1206369466.py:23: UserWarning: 25 of 25 EMM rows are not estimable under the model's design (rank deficiency); marking them NaN.
+  vs = contrast(emmeans(model, "unit", weights="proportional"), method="eff", adjust="holm").frame
+C:\Users\colin\AppData\Local\Temp\ipykernel_1912\1206369466.py:23: UserWarning: 25 of 25 contrasts are not estimable under the design; marking NaN.
+  vs = contrast(emmeans(model, "unit", weights="proportional"), method="eff", adjust="holm").frame
+C:\Users\colin\AppData\Local\Temp\ipykernel_1912\1206369466.py:35: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  raw = d.groupby("unit")["failed"].agg(frames="size", failures="sum", raw_rate="mean")
+
+Telescopes ranked by ADJUSTED failure rate (overall raw rate: 9.7%):
+telescope  frames  failures  raw_rate  adjusted_rate  low  high  cross_check  odds_vs_average  p_adjusted flag
+ coj0m416    1341        29    0.0216            NaN  NaN   NaN       0.1002              NaN         1.0     
+ coj0m421    1905        56    0.0294            NaN  NaN   NaN       0.0720              NaN         1.0     
+ coj1m003    1327       233    0.1756            NaN  NaN   NaN       0.1033              NaN         1.0     
+ coj1m011    1238       252    0.2036            NaN  NaN   NaN       0.1092              NaN         1.0     
+ coj2m002    4186       766    0.1830            NaN  NaN   NaN       0.1188              NaN         1.0     
+ cpt0m439    5868       128    0.0218            NaN  NaN   NaN       0.0668              NaN         1.0     
+ cpt1m010    4350       715    0.1644            NaN  NaN   NaN       0.1045              NaN         1.0     
+ cpt1m012    3362       528    0.1570            NaN  NaN   NaN       0.1126              NaN         1.0     
+ cpt1m013    3938       406    0.1031            NaN  NaN   NaN       0.0911              NaN         1.0     
+ elp0m414    3063        83    0.0271            NaN  NaN   NaN       0.0725              NaN         1.0     
+ elp1m006    3035       291    0.0959            NaN  NaN   NaN       0.0915              NaN         1.0     
+ elp1m008    2990       320    0.1070            NaN  NaN   NaN       0.0932              NaN         1.0     
+ lsc0m409    1286        98    0.0762            NaN  NaN   NaN       0.1532              NaN         1.0     
+ lsc0m476    5355       200    0.0373            NaN  NaN   NaN       0.0840              NaN         1.0     
+ lsc0m492    6320       127    0.0201            NaN  NaN   NaN       0.0623              NaN         1.0     
+ lsc1m004    4264       532    0.1248            NaN  NaN   NaN       0.1032              NaN         1.0     
+ lsc1m005    5701      1066    0.1870            NaN  NaN   NaN       0.1128              NaN         1.0     
+ lsc1m009    6202       681    0.1098            NaN  NaN   NaN       0.0962              NaN         1.0     
+ ogg0m455    2394        65    0.0272            NaN  NaN   NaN       0.0771              NaN         1.0     
+ ogg0m463    2157        57    0.0264            NaN  NaN   NaN       0.0693              NaN         1.0     
+ ogg2m001   13655      2364    0.1731            NaN  NaN   NaN       0.1001              NaN         1.0     
+ tfn0m419    4867       197    0.0405            NaN  NaN   NaN       0.0894              NaN         1.0     
+ tfn0m436    6083       188    0.0309            NaN  NaN   NaN       0.0791              NaN         1.0     
+ tfn1m001    6727       737    0.1096            NaN  NaN   NaN       0.1246              NaN         1.0     
+ tfn1m014    7317       446    0.0610            NaN  NaN   NaN       0.0583              NaN         1.0     
+
+ 
+Adjusted failure probability by exp_band:
+    exp_band  emmean  SE  df  lower_cl  upper_cl
+  over 120 s  0.2099 0.0 inf    0.2099    0.2099
+    31-120 s  0.1048 0.0 inf    0.1048    0.1048
+30 s or less  0.0900 0.0 inf    0.0900    0.0900
+
+Adjusted failure probability by sat_level:
+sat_level  emmean  SE  df  lower_cl  upper_cl
+     high  0.1916 0.0 inf    0.1916    0.1916
+     none  0.0811 0.0 inf    0.0811    0.0811
+      low  0.0600 0.0 inf    0.0600    0.0600
+
+Adjusted failure probability by FILTER:
+  FILTER  emmean  SE  df  lower_cl  upper_cl
+       I  0.4690 0.0 inf    0.4690    0.4690
+i_narrow  0.3917 0.0 inf    0.3917    0.3917
+   other  0.2702 0.0 inf    0.2702    0.2702
+z_narrow  0.1998 0.0 inf    0.1998    0.1998
+g_narrow  0.1949 0.0 inf    0.1949    0.1949
+      gp  0.1523 0.0 inf    0.1523    0.1523
+      up  0.1488 0.0 inf    0.1488    0.1488
+      ip  0.1365 0.0 inf    0.1365    0.1365
+       R  0.1240 0.0 inf    0.1240    0.1240
+      rp  0.0961 0.0 inf    0.0961    0.0961
+       w  0.0888 0.0 inf    0.0888    0.0888
+       Y  0.0813 0.0 inf    0.0813    0.0813
+      zs  0.0628 0.0 inf    0.0628    0.0628
+       B  0.0518 0.0 inf    0.0518    0.0518
+       V  0.0467 0.0 inf    0.0467    0.0467
+       U  0.0400 0.0 inf    0.0400    0.0400
