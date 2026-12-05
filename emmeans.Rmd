@@ -72,16 +72,20 @@ emmip(
   model, 
   FILTER ~ EXPTIME,
   at = list(
-    filters = c("")
-  )
+    FILTER = c("ip", "rp", "gp"),      
+    EXPTIME = seq(0, 100, by = 5)      
+  ),
+  CIs = TRUE
 ) + 
   labs(
     x = "Degree of Saturation",
     y = "WCSERR (Image Failure Rate)",
     color = "Filter Type",
-    fill = "Filter",
-    title = "Predicted Failure Rates Across Degress of Saturation by Filter Type"
-  )
+    fill = "Filter Type",         
+    title = "Predicted Failure Rates Across Degrees of Saturation by Filter Type"
+  ) + 
+  theme_minimal()
+
 ```
 
 
