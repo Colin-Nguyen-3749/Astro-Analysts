@@ -110,7 +110,7 @@ ip filters failure rates increase the most sharply out of our three filters that
 
 
 ```{r}
-model <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
+model <- lm(WCSERR ~ FILTER * site_id, data = df)
 ```
 
 
@@ -127,7 +127,7 @@ EMM
 ```
 
 ```{r}
-viz <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
+viz <- lm(WCSERR ~ FILTER * site_id, data = df)
 ```
 
 
@@ -135,14 +135,14 @@ viz <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
 ```{r}
 emmip(
   model, 
-  FILTER ~ EXPTIME,
+  FILTER ~ site_id,
   at = list(
     FILTER = c("ip", "rp", "gp"),      
     EXPTIME = seq(0, 100, by = 5) 
   )
 ) + 
   labs(
-    x = "Exposure Time",
+    x = "Site of Telescopes",
     y = "WCSERR (Image Failure Rate)",
     color = "Filter Type",
     fill = "Filter Type",         
