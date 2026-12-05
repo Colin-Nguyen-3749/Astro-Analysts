@@ -109,12 +109,48 @@ ip filters failure rates increase the most sharply out of our three filters that
 
 
 
+```{r}
+model <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
+```
+
+
+```{r}
+filter_of_focus <- c("ip", "gp", "rp")
+
+EMM <- emmeans(model, pairwise ~ FILTER, at = list(FILTER = filter_of_focus))
+```
 
 
 
+```{r}
+EMM
+```
+
+```{r}
+viz <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
+```
 
 
 
+```{r}
+emmip(
+  model, 
+  FILTER ~ EXPTIME,
+  at = list(
+    FILTER = c("ip", "rp", "gp"),      
+    EXPTIME = seq(0, 100, by = 5) 
+  )
+) + 
+  labs(
+    x = "Exposure Time",
+    y = "WCSERR (Image Failure Rate)",
+    color = "Filter Type",
+    fill = "Filter Type",         
+    title = "Predicted Failure Rates Across Degrees of Saturation by Filter Type"
+  ) + 
+  theme_minimal()
+
+```
 
 
 
