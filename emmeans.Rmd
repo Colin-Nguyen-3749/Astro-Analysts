@@ -48,13 +48,26 @@ model <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
 
 
 ```{r}
-EMM <- emmeans(model, pairwise ~ FILTER)
+filter_of_focus <- c("ip", "gp", "rp")
+
+EMM <- emmeans(model, pairwise ~ FILTER, at = list(FILTER = filter_of_focus))
 ```
 
 
 ```{r}
 EMM
 ```
+Note how ip and gp have similar failure rates at around 48% when all other variables are held constant. rp has a much lower rate. Do note how small the error is and how tight the confidence intervals are.
+
+In the contrasts table, we're taking a closer look by comparing failure rates between filters and analyzing the statistical significance of what we find. Given the p-values, we can see that the difference between ip and gp filters is not significant, so any difference between these two filters might just be random noise or something else not important. 
+
+The differences between rp filters and the other two is where the real significance lies, as seen in the p-values smaller than 0.05. As seen in the estimate column, both ip and gp filters fail over 20 points more each than rp filters. 
+
+NOTE: When all other variables are held constant; for example, we might be inspecting failure rates depending on the type of filter, and we might see that ip filters have a really high failure rate. However, we have to be sure that it's because of the filter and not because of another variable, like saturation or pixel scale. So what we do in EMMeans is find the average of these variables and use that in the variables' place so that they'll remain the same every time we run the analysis on filter type, to make sure that the effects we're seeing is truly because of the filters. 
+
+
+
+
 
 ```{r}
 library(ggplot2)
@@ -73,12 +86,11 @@ emmip(
   FILTER ~ EXPTIME,
   at = list(
     FILTER = c("ip", "rp", "gp"),      
-    EXPTIME = seq(0, 100, by = 5)      
-  ),
-  CIs = TRUE
+    EXPTIME = seq(0, 100, by = 5) 
+  )
 ) + 
   labs(
-    x = "Degree of Saturation",
+    x = "Exposure Time",
     y = "WCSERR (Image Failure Rate)",
     color = "Filter Type",
     fill = "Filter Type",         
@@ -88,7 +100,11 @@ emmip(
 
 ```
 
+For this EMMeans graph, it appears that the general trend is that as exposure time increases (or as the camera shutter stays open longer), the higher the predicted image failure rate becomes (positive correlation). NOTE: This model is LINEAR.
 
+This is assuming that all other variables in the model are held constant, so that we can fairly and accurately compare models. (SAY MORE ON WHAT EMMEANS MEANS)
+
+ip filters failure rates increase the most sharply out of our three filters that we're focusing on in this graph. 
 
 
 
