@@ -1,0 +1,102 @@
+
+
+
+
+```{r}
+library(emmeans)
+library(magrittr)
+```
+
+
+
+
+```{r}
+df <- read.csv(file.choose())
+
+df <- na.omit(df)
+```
+
+```{r}
+str(df)
+```
+```{r}
+
+sum(is.infinite(df$WCSERR))
+sum(is.nan(df$WCSERR))
+str(df$WCSERR)
+sum(complete.cases(df))
+View(df)
+
+
+```
+
+```{r}
+mf <- model.frame(WCSERR ~ FILTER + EXPTIME, data = df)
+nrow(mf)
+
+summary(mf)
+```
+
+
+```{r}
+fit1 = lm(log1p(WCSERR) ~ FILTER + EXPTIME + FILTER:EXPTIME, data = df)
+```
+
+```{r}
+model <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
+```
+
+
+```{r}
+EMM <- emmeans(model, pairwise ~ FILTER)
+```
+
+
+```{r}
+EMM
+```
+
+```{r}
+library(ggplot2)
+```
+
+
+```{r}
+viz <- lm(WCSERR ~ FILTER * EXPTIME, data = df)
+```
+
+
+
+```{r}
+emmip(
+  model, 
+  FILTER ~ EXPTIME,
+  at = list(
+    filters = c("")
+  )
+) + 
+  labs(
+    x = "Degree of Saturation",
+    y = "WCSERR (Image Failure Rate)",
+    color = "Filter Type",
+    fill = "Filter",
+    title = "Predicted Failure Rates Across Degress of Saturation by Filter Type"
+  )
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
