@@ -277,16 +277,16 @@ if not os.environ.get("LCO_API_TOKEN"):
 
 fetch_args = SimpleNamespace(
     start=date(2023, 1, 1),            # first UTC date
-    end=date(2023, 12, 31),              # first excluded UTC date
-    db=Path("lco_checkpoint.db"),      # SQLite checkpoint file (re-running resumes from it)
-    max_headers=50,                  # e.g. 200 for a pilot run
-    max_headers_per_day=100,          # e.g. 300 to cap saved headers per day
-    authenticated=True,                # use the token above
+    end=date(2024, 1, 1),              # first EXCLUDED date, so this covers all of 2024
+    db=Path("lco_2023_2024.db"),            # separate checkpoint so 2023 data stays apart
+    max_headers=None,                  # no per-run cap
+    max_headers_per_day=100,
+    authenticated=True,
 )
 
 export_args = SimpleNamespace(
-    output=Path("lco_headers.csv"),
-    checkpoints=[Path("lco_checkpoint.db")],   # add more .db files here to merge them
+    output=Path("lco_2023_2024.csv"),
+    checkpoints=[Path("lco_2024.db")],
 )
 
 # ## Fetch (re-run this cell to resume)
