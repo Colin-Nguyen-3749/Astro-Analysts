@@ -1,5 +1,5 @@
 | Variable Name | Data Type | Classification | Meaning |
-| :---     | :---:    | :---:  | :---   |
+| :---:     | :---:    | :---:  | :---   |
 | id     | int64   | Categorical (Nominal)   |  An 8-digit figure that represents a unique image frame     |        
 | basename     | object (string)    | Categorical (Nominal)   | The base of the filename without a file extension.          |
 | observation_date     |  object (string)      | Categorical (Nominal)     | The UTC time at the start of exposure         |      
