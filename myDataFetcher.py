@@ -276,8 +276,8 @@ if not os.environ.get("LCO_API_TOKEN"):
     os.environ["LCO_API_TOKEN"] = getpass.getpass("LCO token: ")
 
 fetch_args = SimpleNamespace(
-    start=date(2023, 1, 1),            # first UTC date
-    end=date(2024, 1, 1),              # first EXCLUDED date, so this covers all of 2024
+    start=date(2021, 1, 1),            # first UTC date
+    end=date(2022, 1, 1),              # first EXCLUDED date, so this covers all of 2024
     db=Path("lco_2023_2024.db"),            # separate checkpoint so 2023 data stays apart
     max_headers=None,                  # no per-run cap
     max_headers_per_day=100,
@@ -286,7 +286,7 @@ fetch_args = SimpleNamespace(
 
 export_args = SimpleNamespace(
     output=Path("lco_2023_2024.csv"),
-    checkpoints=[Path("lco_2024.db")],
+    checkpoints=[Path("lco_2023_2024.db")],
 )
 
 # ## Fetch (re-run this cell to resume)

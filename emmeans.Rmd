@@ -151,8 +151,44 @@ emmip(
   theme_minimal()
 
 ```
+```{r}
+model <- lm(WCSERR ~ MOONFRAC * MOONDIST, data = df)
+```
 
 
+```{r}
+EMM <- emmeans(model, pairwise ~ MOONFRAC)
+
+```
+
+
+```{r}
+EMM
+```
+
+```{r}
+viz <- lm(WCSERR ~ MOONFRAC * MOONDIST, data = df)
+viz
+```
+
+
+
+```{r}
+emmip(
+  model, 
+  MOONFRAC ~ MOONDIST,
+  MOONDIST = seq(0, 100, by = 5) 
+) + 
+  labs(
+    x = "Site of Telescopes",
+    y = "WCSERR (Image Failure Rate)",
+    color = "Filter Type",
+    fill = "Filter Type",         
+    title = "Predicted Failure Rates Across Degrees of Saturation by Filter Type"
+  ) + 
+  theme_minimal()
+
+```
 
 
 
