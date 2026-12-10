@@ -150,9 +150,17 @@ emmip(
   ) + 
   theme_minimal()
 
+# Add confidence interval ################################################
+# if we see any confidence intervals overlap, then they are not statistically significant
+# If they do, it's not statistically significant
+# The CIs would speak for themselves instead of using a test
+# Should have a simple command to do this 
+
+# give a short interpretation and description
+
 ```
 ```{r}
-model <- lm(WCSERR ~ MOONFRAC * MOONDIST, data = df)
+model <- lm(WCSERR ~ SATFRAC * L1FWHM, data = df)
 ```
 
 
